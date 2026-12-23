@@ -64,10 +64,9 @@ python3 -m http.server 8000          # 手元で確認（http://localhost:8000�
 
 - このページは、[local-budget-navi](https://github.com/bakumon-mirai/local-budget-navi)（汎用ベーステンプレート）を fork して作りました。元をたどると、山田ゆうじ氏が公開している [まるっと予算ナビ@小諸（thunder-19900512/komoro-budget）](https://github.com/thunder-19900512/komoro-budget)（Copyright (c) 2026 Yuji Yamada・MIT License）です。各地域版は有志がそれぞれの責任・名称で公開する独立したサイトで、原著作者や特定政党の公認プロジェクトではありません。
 - MIT License の対象範囲（`index.html`・`tools/`）や、テンプレートで新規追加されたファイルの詳細は、[NOTICE](NOTICE) と [LICENSE](LICENSE) を参照してください。
-- `vendor/d3.min.js`：ISC License（Copyright 2010-2023 Mike Bostock、[vendor/d3-LICENSE](vendor/d3-LICENSE)）
-- **Git 履歴上のデータに関する注意**：fork 関係を保つため、元のコミット履歴には小諸市の公開資料由来のデータ（旧 `data/`・旧 `og.png`）が含まれます。これらは MIT License の対象外です。
+- **Git 履歴上のデータ・ライブラリに関する注意**：fork 関係を保つため、元のコミット履歴には小諸市の公開資料由来のデータ（旧 `data/`・旧 `og.png`）と、以前同梱していた D3.js（ISC License、Copyright 2010-2023 Mike Bostock）が含まれます。データは MIT License の対象外です。現在のテンプレートは D3.js への依存をなくしており、このリポジトリの現在のファイルには D3.js は含まれません。詳細は [NOTICE](NOTICE) を参照してください。
 - `data/` の八潮市の予算データと、総務省の統計から作成した比較データは、出典元（八潮市・総務省）の利用条件に従って利用してください。出典は上の表のとおりです。
 
 ### fork して再利用する方へ
 
-[LICENSE](LICENSE) の原著作者の著作権表示（`Copyright (c) 2026 Yuji Yamada`）と MIT License 本文、[NOTICE](NOTICE)、[vendor/d3-LICENSE](vendor/d3-LICENSE) は削除しないでください。別の自治体版を作るときは、元のテンプレートの手順書 [docs/ai-setup-guide.md](docs/ai-setup-guide.md) が使えます。
+[LICENSE](LICENSE) の原著作者の著作権表示（`Copyright (c) 2026 Yuji Yamada`）と MIT License 本文、[NOTICE](NOTICE) は削除しないでください。別の自治体版を作るときは、元のテンプレートの手順書 [docs/ai-setup-guide.md](docs/ai-setup-guide.md) が使えます。
