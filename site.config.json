@@ -1,22 +1,22 @@
 {
-  "isSample": true,
-  "projectsMode": "all",
+  "isSample": false,
+  "projectsMode": "none",
   "site": {
-    "name": "まるっと予算ナビ＠サンプル市",
-    "shortName": "サンプル市の予算",
-    "badge": "サンプル",
-    "description": "サンプル市の令和8年度一般会計当初予算（300.0億円）が、どこから入り何に使われるかを図で見られる非公式ページ。近隣の市町や全国の似た市との決算の比較も。",
-    "ogDescription": "サンプル市の公開資料をもとに作成した非公式ページです（テンプレート用サンプルデータ）。",
-    "url": "https://example.github.io/local-budget-navi/",
-    "ogImage": "https://example.github.io/local-budget-navi/og.png",
-    "repoUrl": "https://github.com/bakumon-mirai/local-budget-navi",
-    "issuesUrl": "https://github.com/bakumon-mirai/local-budget-navi/issues",
+    "name": "まるっと予算ナビ＠八潮市",
+    "shortName": "八潮市の予算",
+    "badge": "β版",
+    "description": "八潮市の令和8年度一般会計当初予算（471.1億円）が、どこから入り何に使われるかを図で見られる非公式ページ。",
+    "ogDescription": "八潮市の公開資料をもとに作成した非公式ページです。令和8年度一般会計当初予算の「お金の流れ」を図で見られます。",
+    "url": "https://kagayakuyashio-bit.github.io/budget-navi-yashio/",
+    "ogImage": "https://kagayakuyashio-bit.github.io/budget-navi-yashio/og.png",
+    "repoUrl": "https://github.com/kagayakuyashio-bit/budget-navi-yashio",
+    "issuesUrl": "https://github.com/kagayakuyashio-bit/budget-navi-yashio/issues",
     "iconEmoji": "📊"
   },
   "municipality": {
-    "name": "サンプル市",
-    "shortName": "サンプル",
-    "prefecture": "サンプル県",
+    "name": "八潮市",
+    "shortName": "八潮",
+    "prefecture": "埼玉県",
     "prefectureShort": "県",
     "type": "市",
     "category": "city",
@@ -24,97 +24,101 @@
     "taxName": "市税",
     "bondName": "市債",
     "prefGrantName": "県支出金",
-    "code": "992011",
-    "prefCode": "99",
+    "code": "112348",
+    "prefCode": "11",
     "fiscalYear": "令和8年度",
     "fiscalYearShort": "R8",
     "prevFiscalYear": "令和7年度",
     "prevFiscalYearShort": "R7",
-    "budgetSourceLabel": "サンプル市「令和8年度一般会計当初予算書」（架空サンプル）",
-    "budgetTotalThousand": 30000000,
-    "prevBudgetTotalThousand": 28500000,
+    "budgetSourceLabel": "八潮市「令和8年度一般会計当初予算書」「令和8年度当初予算の概要」",
+    "budgetTotalThousand": 47110000,
+    "prevBudgetTotalThousand": 43960000,
     "taxToOtherThousand": 0,
     "koufukinToKenkokuThousand": 0
   },
   "operator": {
-    "name": "運営者名（site.config.json で書き換えてください）",
+    "name": "荒川たかひろ",
     "disclosure": "",
-    "disclaimer": "このページはサンプル市の公式サイトではありません。数字は当初予算（年度はじめの計画）であり、年度途中の補正予算や決算とは異なります。汎用テンプレートの動作確認用に作成した架空のサンプルデータです。実際の自治体版を公開する際は、必ず自地域の公開資料と運営者情報に差し替えてください。"
+    "disclaimer": "このページは八潮市の公式サイトではありません（非公式）。八潮市が公開している「令和8年度一般会計当初予算書」の数字をもとに、個人が作成した非公式のページです。数字は当初予算（年度はじめの計画）で、年度途中の補正予算や実際に使った額（決算）とは異なります。正確な数字は必ず出典の資料でご確認ください。"
   },
   "theme": {
-    "primary": "#2f6f8f",
-    "primaryAccent": "#1e526d",
-    "gradientStart": "#8ecae6",
-    "gradientEnd": "#cde7f0",
-    "bgStart": "#edf5f9",
-    "bgEnd": "#f4f7f2",
+    "primary": "#2f7d6d",
+    "primaryAccent": "#1f5a4e",
+    "gradientStart": "#9bd3c4",
+    "gradientEnd": "#d4ebe4",
+    "bgStart": "#eef7f4",
+    "bgEnd": "#f5f8f1",
     "highlight": "#fde68a",
     "danger": "#dc2626",
-    "c0": "#1d4e89",
-    "c1": "#2a9d8f",
-    "c2": "#b45309",
+    "c0": "#1b4f7a",
+    "c1": "#3fae8a",
+    "c2": "#c2761c",
     "c3": "#8b95a5",
-    "rowHighlight": "#eef5f9"
+    "rowHighlight": "#edf6f3"
   },
   "features": {
-    "hojo": true,
+    "hojo": false,
     "zeikin": true,
     "kinrin": true,
     "ruiji": true,
     "kikin": true,
     "kenCompare": true,
     "choki": true,
-    "gikai": true,
-    "prevKessan": true
+    "gikai": false,
+    "prevKessan": false
   },
   "compare": {
     "years": ["R2", "R3", "R4", "R5", "R6"],
-    "kinrinTitle": "近隣の市町と比べる",
-    "kinrinLead": "近隣の4市町と、サンプル市の決算を並べました。予算（計画）ではなく、実際に使った額（決算）の比較です。",
-    "kinrinDisclaimer": "町は市とは人口規模や国の区分が異なります。産業構造や広域連携の違いによって1人あたりの金額は大きく変わります。",
-    "kinrinWho": "比べた4市町",
+    "kinrinTitle": "近隣の市と比べる",
+    "kinrinLead": "近隣の5市と、八潮市の決算を並べました。予算（計画）ではなく、実際に使った額（決算）の比較です。",
+    "kinrinDisclaimer": "草加市は施行時特例市、越谷市・川口市は中核市で、人口規模や市の権限が八潮市と異なります。産業構造や広域連携の違いによって1人あたりの金額は大きく変わるため、大小だけで良し悪しは判断できません。",
+    "kinrinWho": "",
     "kinrinCodes": {
-      "992029": "あおば市",
-      "992037": "みどり市",
-      "993017": "さくら町",
-      "993025": "わかば町"
+      "112216": "草加市",
+      "112372": "三郷市",
+      "112224": "越谷市",
+      "112038": "川口市",
+      "112437": "吉川市"
     },
     "ruijiTitle": "似た市と比べる",
     "ruijiTabLabel": "似た市と比べる",
-    "ruijiLead": "人口・面積・産業の形・財政の強さがサンプル市に近い全国の3市と、決算を並べました。予算（計画）ではなく、実際に使った額（決算）の比較です。",
-    "ruijiWho": "比べた3市",
-    "ruijiGroup": "都市Ⅰ－２",
-    "ruijiGroupDesc": "人口5万人未満で、第2次・第3次産業の割合が一定以上の市",
+    "ruijiLead": "人口・面積・産業の形・財政の強さが八潮市に近い全国の5市と、決算を並べました。予算（計画）ではなく、実際に使った額（決算）の比較です。",
+    "ruijiWho": "",
+    "ruijiGroup": "都市Ⅱ－３",
+    "ruijiGroupDesc": "総務省が決算の比較用に分けた区分の1つ。人口5万人以上10万人未満の市のうち、産業構造が近い市",
     "ruijiCodes": {
-      "982011": "ひかり市",
-      "972011": "みなと市",
-      "962011": "やまびこ市"
+      "272248": "摂津市",
+      "232343": "北名古屋市",
+      "132250": "稲城市",
+      "232301": "日進市",
+      "142182": "綾瀬市"
     },
     "ruijiCriteria": [
-      "人口規模が近い（おおむね4万〜6万人）",
-      "面積と人口密度が近い",
-      "財政力指数と人口の推移が近い"
+      "人口規模が近い（9万人前後）",
+      "面積・人口密度が近い（面積18km²前後のコンパクトな市）",
+      "産業の形が近い（第2次産業の割合が約3割）",
+      "財政力指数が近い（1.0前後）"
     ],
     "ruijiNote": "比較先の選定手順と候補一覧は docs/hikaku.md に記録しています。点線の「中央値」は同じ類似団体区分の自治体から算出した独自計算の参考値です（総務省の公表値ではありません）。",
-    "kenTitle": "サンプル県の市で並べる",
+    "kenTitle": "埼玉県の市で並べる",
     "kenNote": "市だけで並べました（町村・特別区は入れていません）。指標を選ぶと、大きい順に並び替わります。",
-    "kenExpectedCount": null,
-    "hikakuDocUrl": "https://github.com/bakumon-mirai/local-budget-navi/blob/main/docs/hikaku.md"
+    "kenExpectedCount": 40,
+    "hikakuDocUrl": "https://github.com/kagayakuyashio-bit/budget-navi-yashio/blob/main/docs/hikaku.md"
   },
   "kikin": {
     "reserveProjectName": "財政調整基金積立金",
     "joshoNote": "残高の増減には、決算状況調の「積み立て」のほかに、前年度の決算剰余金の半分以上を積み立てる決まり（地方自治法233条の2・地方財政法7条）による積み立てが含まれます。"
   },
   "hojo": {
-    "methodNote": "令和8年度当初予算書の説明欄から、主な補助金・助成金・交付金を抜き出しました。金額は当初予算（年度はじめの計画）で、実際に使った額ではありません。"
+    "methodNote": ""
   },
   "gikai": {
-    "label": "サンプル市議会 会議録検索システム",
-    "url": "",
+    "label": "八潮市議会 会議録検索システム",
+    "url": "http://ssp.kaigiroku.net/tenant/yashio/SpTop.html",
     "sinceYear": 2023,
     "sinceLabel": "R5〜",
     "minuteUrlTemplate": "",
-    "methodNote": "会議録検索システムで事業名を含む発言を機械的に集計した件数と最近の発言です。検索仕様により目安としてご覧ください。"
+    "methodNote": ""
   },
   "tax": {
     "taxName": "市民税",
@@ -125,24 +129,29 @@
     "perCapita": 3000,
     "wariBase": 350000,
     "wariAdd": 320000,
-    "kyuchi": 3,
+    "kyuchi": 2,
     "kyuyoMinDeduction": 650000,
     "kyuyoMinThreshold": 1900000,
     "kisoDeduction": 430000,
     "spouseIncomeLimitMan": 123,
-    "sourceNote": "一般市（3級地）の標準税率（所得割6％・調整控除3％・均等割3,000円）を例にしています。政令指定都市は所得割8％・調整控除4％、級地（1級地〜3級地）によって非課税基準が異なります。"
+    "sourceNote": "一般市（2級地）の標準税率（所得割6％・調整控除3％・均等割3,000円）で計算しています。級地は埼玉県の公表資料（平成30年4月1日時点）にもとづきます。"
   },
   "sources": [
     {
       "role": "budget",
-      "label": "令和8年度一般会計当初予算書（サンプル市・架空サンプル）",
-      "url": "",
-      "note": "歳入・歳出の款・項、事業一覧、補助金の出典（自地域の公式ページ URL に差し替えてください）"
+      "label": "八潮市 令和8年度当初予算（当初予算の概要・一般会計予算書）",
+      "url": "https://www.city.yashio.lg.jp/shisei/zaiseijokyo/yosan/r8/tosyoyosan/index.html",
+      "note": "歳入・歳出の款・項と前年度予算額、総額の出典"
+    },
+    {
+      "label": "八潮市 人口・世帯数",
+      "url": "https://www.city.yashio.lg.jp/shisei/tokei/jinko_setaisu/jinko_setaisu.html",
+      "note": "人口（1人あたりの金額の計算に使用）"
     },
     {
       "feature": "prevKessan",
-      "label": "令和7年度一般会計当初予算書・成果説明書（サンプル市・架空サンプル）",
-      "url": "",
+      "label": "令和7年度一般会計当初予算書・決算書（八潮市）",
+      "url": "https://www.city.yashio.lg.jp/shisei/zaiseijokyo/kessan/R7kessan.html",
       "note": "事業一覧の前年度当初予算・決算の出典"
     },
     {
@@ -177,12 +186,7 @@
     }
   ],
   "kanDescriptions": {},
-  "projectNotes": {
-    "中央小学校長寿命化改修事業": [
-      { "b": "サンプル注記：" },
-      "複数年度にわたる学校改修工事のため、前年度から予算が増えています。実運用では議会答弁や成果説明書へのリンクをここに追記できます。"
-    ]
-  },
+  "projectNotes": {},
   "credits": {
     "upstreamName": "まるっと予算ナビ@小諸（山田ゆうじ氏・MIT License）",
     "upstreamUrl": "https://github.com/thunder-19900512/komoro-budget",

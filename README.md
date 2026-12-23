@@ -1,134 +1,73 @@
-# まるっと予算ナビ 汎用ベーステンプレート
+# まるっと予算ナビ＠八潮市（非公式）
 
-山田ゆうじ氏が公開している [まるっと予算ナビ@小諸（thunder-19900512/komoro-budget）](https://github.com/thunder-19900512/komoro-budget) を、**どの市区町村でも fork して立ち上げられるように汎用化したベーステンプレート**です（政令指定都市・一般市・特別区・町村が対象。都道府県は決算統計や税のしくみが異なるため、当面対象外です）。
+八潮市の**令和8年度一般会計当初予算（471.1億円）**が「どこから入り、何に使われるか」を、図やグラフで見られるページです。八潮市が公開している予算書・予算の概要と、総務省が公開している決算統計をもとに、個人が作成しました。
 
-自治体の一般会計当初予算が「どこから入り、何に使われるか」をサンキー図・事業一覧・補助金一覧・住民税シミュレーター・近隣／類似自治体との決算比較・基金と財政指標で可視化できます。**単一 HTML の静的サイト**のため、データベースやサーバーは不要で、GitHub Pages などでそのまま無料公開できます。
+> **このページは八潮市の公式サイトではありません（非公式）。** 数字は当初予算（年度はじめの計画）で、年度途中の補正予算や、実際に使った額（決算）とは異なります。正確な数字は、必ず下の「出典」の資料でご確認ください。
 
-このリポジトリ自体は稼働サービスではなく、架空の「サンプル市」（予算 300 億円・人口 5 万人）のサンプルデータが入っています。実際の自治体版を作る場合は、このテンプレートを fork して自地域向けに設定してください。
-
----
-
-## はじめての方へ
-
-Git やプログラミングに慣れていなくても始められるように、2 つの進め方を用意しています。
-
-### A. AI エージェントに任せる（おすすめ）
-
-Claude Code・Codex CLI・Gemini CLI・Antigravity などの AI コーディングエージェントを使える場合は、**空のフォルダでエージェントを起動し、`○○市` を自分の地域に書き換えて貼り付けてください。**
-
-```text
-○○市のまるっと予算ナビを作りたいです。
-次の指示書を要約せずに全文読んで、その手順に従って進めてください。
-https://raw.githubusercontent.com/bakumon-mirai/local-budget-navi/main/docs/ai-setup-guide.md
-```
-
-最初の準備の依頼はこの 1 回だけです（途中で数回、確認の質問があります）。エージェントは次の順に確認を取りながら進めます。
-
-1. **その自治体の予算書・決算資料・人口データの公開状況を調べ、どこまで作れるかを判定する**（読み取りのみ。まだ fork は作らない）
-2. **同じ自治体の予算可視化サイトがすでに無いかを確かめ、あなたの着手の承認をもらう**（運営者名・立場の開示・非公式の明記・出典の記載を確認）
-3. 着手が決まったら、ツールの確認 → GitHub ログイン → fork → 手元へのコピー → ローカルでのサンプル表示確認（自地域の設定とデータ作成は 2 回目以降に進めます）
-
-2 回目以降は、手元にコピーしたフォルダ（`budget-navi-<地域>`）でエージェントを起動すれば、`AGENTS.md`（`CLAUDE.md`・`GEMINI.md`）の作業ルールが自動で読み込まれます。
-
-指示書（[docs/ai-setup-guide.md](docs/ai-setup-guide.md)）は人間が読んで手作業で進めることもできます。
-
-### B. 自分で進める
-
-必要なものは次のとおりです（Node.js や Docker は不要です。Windows の場合は **Git Bash** または **WSL2** 上で以下のコマンドを実行してください）。
-
-| 必要なもの | 入手先・確認方法 |
-|---|---|
-| GitHub アカウント | https://github.com/signup |
-| Git | `git --version` |
-| Python 3（3.10 以上推奨） | `python3 --version`（Ubuntu / WSL2 は `sudo apt install python3-venv` も必要。Windows で `python3` が無い場合は `python` に読み替え） |
-| GitHub CLI（`gh`） | https://cli.github.com/ （入れたら `gh auth login`） |
-| poppler（`pdfinfo` / `pdftotext`） | 予算書 PDF の読み取り用。Mac は `brew install poppler`、Linux / WSL2 は `sudo apt install poppler-utils` |
-| Python パッケージ（データ作成時） | `python3 -m venv .venv && source .venv/bin/activate && pip install openpyxl pdfplumber`（Windows Git Bash は `source .venv/Scripts/activate`） |
-
-#### 0. 事前に公開資料と重複を確認する
-
-fork する前に、[.claude/skills/budget-survey/SKILL.md](.claude/skills/budget-survey/SKILL.md) の手順を参考に、対象自治体の予算書 PDF・決算資料・人口データの公開状況と、同じ自治体の予算可視化サイトがすでに公開されていないかを確認してください。
-
-#### 1. リポジトリを fork して手元に置く
-
-> [!IMPORTANT]
-> **`git clone` だけでなく、GitHub 上で fork してから clone してください。**
-> 元のプロジェクトとのつながりが保たれ、改善の取り込みがしやすくなります。
-> ※ GitHub では 1 アカウントにつき同じ系統（`thunder-19900512/komoro-budget` の fork ネットワーク）の fork は 1 つしか作れません。すでに本家や別地域の fork がある場合は、別の GitHub Organization（無料作成可）に `--org <Org名>` を付けて fork するか、`git clone` → `git remote rename origin template` → `gh repo create --public --source=. --remote=origin --push` で新規リポジトリとして作成してください（`LICENSE`・`NOTICE` はそのまま残します）。
-
-```bash
-# 既存の同一系統 fork がないか事前確認（何も出なければそのまま fork 可）
-for r in $(gh repo list <あなたのアカウント> --fork --limit 200 --json name --jq '.[].name'); do
-  echo "$r <- $(gh api repos/<あなたのアカウント>/$r --jq '.source.full_name')"
-done | grep 'thunder-19900512/komoro-budget$'
-
-# fork する
-gh repo fork bakumon-mirai/local-budget-navi --fork-name budget-navi-<地域> --default-branch-only --clone=false
-
-# 手元に clone する
-git clone https://github.com/<あなたのアカウント>/budget-navi-<地域>.git
-cd budget-navi-<地域>
-
-# fork 直後の設定（PR や Issue が配布元に向くのを防ぐ）
-gh repo set-default <あなたのアカウント>/budget-navi-<地域>
-gh repo edit <あなたのアカウント>/budget-navi-<地域> --enable-issues
-git remote add template https://github.com/bakumon-mirai/local-budget-navi.git
-```
-
-#### 2. サンプルデータでローカル表示を確認する
-
-```bash
-# ローカルで確認（ブラウザで http://localhost:8000 を開く）
-python3 -m http.server 8000
-```
-
-`index.html` はデータを埋め込んであるため、ダブルクリックで直接ブラウザに開くこともできます。
-
-#### 3. 自地域向けにカスタマイズする
-
-詳しい手順は [docs/fork-guide.md](docs/fork-guide.md) を参照してください。基本の流れは次のとおりです。
-
-1. `site.config.json` に自治体名・年度・総額・配色・税率・比較対象コード・出典・運営者情報を書く
-2. 予算書 PDF から `data/*.json` を作成し、使わない機能のサンプルファイル（JSON と CSV）を削除する
-3. `python3 tools/build_compare.py`（近隣・類似比較）と `python3 tools/build_choki.py`（長期推移）で、総務省データから比較データを自動生成する
-4. `og.png` を自地域向けに差し替える（`tools/og_maker.html` で作れます）
-5. `python3 tools/build_site.py` で `index.html` と `data/*.csv` に反映する
-6. `python3 tools/check.py` で検算し、続けて `python3 tools/check.py --release` で全項目が `OK` になることを確認する
-7. GitHub Pages を有効にして公開する
+- 公開ページ：https://kagayakuyashio-bit.github.io/budget-navi-yashio/
+- 運営者：荒川たかひろ（一般市民。議員・会派・後援会などの立場はありません）
+- 数字の誤りを見つけたら：[Issues](https://github.com/kagayakuyashio-bit/budget-navi-yashio/issues) でお知らせください。
 
 ---
 
-## ファイル構成
+## 見られる内容
 
-| パス | 内容 |
+| タブ | 内容 |
 |---|---|
-| `site.config.json` | **地域設定の集約ファイル**（自治体名・年度・配色・機能 ON/OFF・税率・比較コード・出典・運営者情報） |
-| `index.html` | ページ本体（`tools/build_site.py` が設定とデータを埋め込む） |
-| `vendor/d3.min.js` | 描画ライブラリ D3 v7.9.0（ISC ライセンス、`vendor/d3-LICENSE`） |
-| `data/*.json`, `data/*.csv` | ページで使うデータ（金額単位：千円。CSV は Excel でそのまま開けます） |
-| `tools/build_site.py` | `site.config.json` と `data/*.json` を `index.html` / `data/*.csv` へ一括同期 |
-| `tools/check.py` | 予算総額・款項・事業一覧・繰入金・決算比較の自動検算（不一致があれば終了コード 1） |
-| `tools/test_check.py` | 検算スクリプトの回帰テスト（サンプルデータのときだけ実行。GitHub Actions でも動く） |
-| `tools/og_maker.html` | SNS シェア用画像 `og.png` をブラウザで作るページ |
-| `tools/build_compare.py` | 総務省「市町村別決算状況調」xlsx から近隣・類似・県内比較データを自動生成 |
-| `tools/build_choki.py` | 総務省データから長期推移（平成 25〜令和 6 年度）を自動生成 |
-| `tools/generate_sample_data.py` | 架空「サンプル市」のサンプルデータとプレースホルダー `og.png` を生成 |
-| `tools/ref/` | 検算用の参照データ（決算カード `kessan_card.json`、決算剰余金積立 `josho_tsumitate.json`） |
-| `docs/ai-setup-guide.md` | AI エージェント向けセットアップ指示書 |
-| `docs/fork-guide.md` | 別地域向け fork 手順書・データスキーマ・チェックリスト |
-| `docs/hikaku.md` | 「似た市と比べる」の比較先の選び方ガイド |
-| `.claude/skills/budget-survey/SKILL.md` | 自治体の予算公開資料を調べる調査スキル |
+| お金の流れ | 歳入（市税・国県支出金・市債など）が、歳出の各款にどう使われるかをサンキー図で表示 |
+| 前年度との違い | 令和7年度当初予算と比べた、款ごとの増減 |
+| わたしの税金 | 年収などから、個人住民税（市民税・県民税）のめやすを計算 |
+| 近隣と比べる | 近隣の5市（草加市・三郷市・越谷市・川口市・吉川市）との決算比較。埼玉県内の市で並べるカードも表示 |
+| 似た市と比べる | 全国の似た5市（摂津市・北名古屋市・稲城市・日進市・綾瀬市）との決算比較 |
+| 基金と財政 | 基金の残高や財政指標の長期推移（平成29年度〜令和6年度） |
+| 説明と出典 | 使った資料の URL、検算の結果、比較先の選び方 |
+
+事業ごとの一覧・補助金一覧は、いまのところ載せていません。令和8年度の予算書の明細部分が、文字を取り出せない画像の PDF で公開されているためです。
+
+---
+
+## 出典
+
+| 資料 | 使った内容 |
+|---|---|
+| [八潮市 令和8年度当初予算](https://www.city.yashio.lg.jp/shisei/zaiseijokyo/yosan/r8/tosyoyosan/index.html)（当初予算の概要・一般会計予算書） | 歳入・歳出の款・項、前年度予算額、款ごとの財源内訳、繰入金（基金の取り崩し）の内訳 |
+| [八潮市 人口・世帯数](https://www.city.yashio.lg.jp/shisei/tokei/jinko_setaisu/jinko_setaisu.html) | 人口（令和8年12月1日現在 93,614人） |
+| [市町村別決算状況調（総務省）](https://www.soumu.go.jp/iken/kessan_jokyo_2.html) | 近隣・似た市との比較、基金・財政指標の長期推移 |
+| [類似団体別市町村財政指数表（総務省）](https://www.soumu.go.jp/iken/ruiji/ruijiR06.html) | 類似団体区分（八潮市は「都市Ⅱ－３」） |
+
+比較先をどう選んだかは [docs/hikaku.md](docs/hikaku.md) に記録しています。
+
+---
+
+## 数字の作り方と確かめ方
+
+- 令和8年度の予算書の明細部分（第1表・事項別明細書）は画像の PDF です。ページを画像にして目で読み取り、手で転記しました。
+- 転記した数字は、「款の合計＝予算の総額」「款ごとの項の合計＝款の額」「財源内訳の4区分の合計＝款の額」などを、プログラム（`tools/check.py`）で自動検算しています。検算を通すために数字を調整することはしていません。
+- 公開前には `python3 tools/check.py --release` で、サンプルデータの混入や設定の不整合がないことも確認しています。
+
+---
+
+## 更新するとき
+
+```bash
+python3 tools/build_site.py          # 設定とデータを index.html に反映
+python3 tools/check.py               # 検算
+python3 tools/check.py --release     # 公開前の最終確認
+python3 -m http.server 8000          # 手元で確認（http://localhost:8000）
+```
+
+詳しい手順は [docs/fork-guide.md](docs/fork-guide.md) にあります。
 
 ---
 
 ## ライセンス・クレジット
 
-- 本テンプレートは [thunder-19900512/komoro-budget](https://github.com/thunder-19900512/komoro-budget)（Copyright (c) 2026 Yuji Yamada・MIT License）を fork して汎用化したものです（名称について特別な利用規則はなく、各地域版は有志がそれぞれの責任・名称で公開する形です。fork 先では「まるっと予算ナビ＠○○市」としても、「○○市 予算ビュー」など独自のサイト名にしても自由に公開できます。なお、本テンプレートおよび各地域版は原著作者や特定政党の公認プロジェクトではありません）。
-- 本家の MIT License 対象範囲（`index.html`・`tools/`）および本テンプレートで新規追加したファイル（`site.config.json`・`docs/`・`.claude/`・`.github/`・追加ツール・架空サンプルデータ）の詳細は [NOTICE](NOTICE) と [LICENSE](LICENSE) を参照してください（GitHub のライセンス自動判定を正常に動作させるため、本家 `LICENSE` 末尾の適用範囲の注記は原文のまま [NOTICE](NOTICE) へ移しています）。
+- このページは、[local-budget-navi](https://github.com/bakumon-mirai/local-budget-navi)（汎用ベーステンプレート）を fork して作りました。元をたどると、山田ゆうじ氏が公開している [まるっと予算ナビ@小諸（thunder-19900512/komoro-budget）](https://github.com/thunder-19900512/komoro-budget)（Copyright (c) 2026 Yuji Yamada・MIT License）です。各地域版は有志がそれぞれの責任・名称で公開する独立したサイトで、原著作者や特定政党の公認プロジェクトではありません。
+- MIT License の対象範囲（`index.html`・`tools/`）や、テンプレートで新規追加されたファイルの詳細は、[NOTICE](NOTICE) と [LICENSE](LICENSE) を参照してください。
 - `vendor/d3.min.js`：ISC License（Copyright 2010-2023 Mike Bostock、[vendor/d3-LICENSE](vendor/d3-LICENSE)）
-- **Git 履歴上のデータに関する注意**：本テンプレートは原著作者への帰属と変更履歴の追跡性を保つため、GitHub の fork 関係を維持しています。そのため fork 元のコミット履歴に含まれる小諸市の公開資料由来データ（旧 `data/`・旧 `og.png`）は MIT License の対象外です。また、自地域版を公開する際は、各自治体および総務省の公開資料の利用条件を確認し、出典を明記してください。
+- **Git 履歴上のデータに関する注意**：fork 関係を保つため、元のコミット履歴には小諸市の公開資料由来のデータ（旧 `data/`・旧 `og.png`）が含まれます。これらは MIT License の対象外です。
+- `data/` の八潮市の予算データと、総務省の統計から作成した比較データは、出典元（八潮市・総務省）の利用条件に従って利用してください。出典は上の表のとおりです。
 
-### このテンプレートを fork して公開するときのライセンス上の注意
+### fork して再利用する方へ
 
-- **[LICENSE](LICENSE) の原著作者の著作権表示（`Copyright (c) 2026 Yuji Yamada`）および MIT License 本文と、[NOTICE](NOTICE)・[vendor/d3-LICENSE](vendor/d3-LICENSE) は削除しないでください。** 自身の改変分の著作権表記を `LICENSE` に追記したり、自地域の変更点を `NOTICE` に追記することは問題ありません。
-- 自治体の予算書・総務省の統計データから作成した `data/` については、出典元の利用規約（著作権・二次利用条件・出典記載方法）に従ってください。
+[LICENSE](LICENSE) の原著作者の著作権表示（`Copyright (c) 2026 Yuji Yamada`）と MIT License 本文、[NOTICE](NOTICE)、[vendor/d3-LICENSE](vendor/d3-LICENSE) は削除しないでください。別の自治体版を作るときは、元のテンプレートの手順書 [docs/ai-setup-guide.md](docs/ai-setup-guide.md) が使えます。
